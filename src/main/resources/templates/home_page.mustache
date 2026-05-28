@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+{{> fragments/html_header}}
+<body>
+    {{> fragments/top_bar}}
+    <div class="content-center">
+        {{#isFallback}}
+        <h2>Browse Restaurants</h2>
+        <p class="meta">Log a meal to start seeing trending restaurants here.</p>
+        {{/isFallback}}
+        {{^isFallback}}
+        <h2>Trending This Week</h2>
+        {{/isFallback}}
+
+        {{> fragments/no_content_message}}
+
+        {{#trendingRestaurants}}
+        <div class="card framed">
+            <a href="/restaurants/{{restaurantId}}"><span class="card-title">{{name}}</span></a>
+            <span class="meta">{{categories}}</span>
+            <span class="meta">{{priceRange}}</span>
+            {{^isFallback}}<span class="meta">{{logCount}} meals logged this week</span>{{/isFallback}}
+        </div>
+        {{/trendingRestaurants}}
+    </div>
+    {{> fragments/footer}}
+</body>
+</html>

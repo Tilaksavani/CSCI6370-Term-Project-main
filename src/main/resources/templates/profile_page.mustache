@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+{{> fragments/html_header}}
+<body>
+    {{> fragments/top_bar}}
+    <div class="content-center">
+        <h2>My Profile</h2>
+        <div class="card framed">
+            <span class="username">{{username}}</span>
+            <span class="meta">{{email}}</span>
+            <p class="meta">Total meals logged: <strong>{{totalMeals}}</strong></p>
+            <p class="meta">Unique restaurants visited: <strong>{{uniqueRestaurants}}</strong></p>
+        </div>
+
+        <h3>My Reviews</h3>
+        {{#isNoReviews}}<p class="no-content-message">You have not written any reviews yet.</p>{{/isNoReviews}}
+        {{#reviews}}
+        <div class="card framed">
+            <a href="/restaurants/{{restaurantId}}"><span class="card-title">{{restaurantName}}</span></a>
+            <span class="meta">{{rating}} stars &bull; {{reviewDate}}</span>
+            <p>{{reviewText}}</p>
+            <form method="post" action="/reviews/update">
+                <input type="hidden" name="reviewId" value="{{reviewId}}">
+                <select name="rating" class="short-input">
+                    <option value="5">5 stars</option>
+                    <option value="4">4 stars</option>
+                    <option value="3">3 stars</option>
+                    <option value="2">2 stars</option>
+                    <option value="1">1 star</option>
+                </select>
+                <p class="meta">Current rating: {{rating}} stars — select new rating above</p>
+                <textarea name="reviewText" class="short-input full submittable">{{reviewText}}</textarea>
+                <button type="submit" class="action-button">Update</button>
+            </form>
+            <form method="post" action="/reviews/delete" style="display:inline;">
+                <input type="hidden" name="reviewId" value="{{reviewId}}">
+                <button type="submit" class="action-button">Delete</button>
+            </form>
+        </div>
+        {{/reviews}}
+    </div>
+    {{> fragments/footer}}
+</body>
+</html>

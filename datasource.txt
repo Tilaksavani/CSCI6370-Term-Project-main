@@ -1,0 +1,37 @@
+
+The data in data.sql was produced by combining two sources: the Kaggle restaurant dataset (restaurants and menu items) 
+and manually created synthetic demo data (users, reviews, meal logs). Both are described below.
+
+--------------------------------------------------------
+Source 1: Kaggle - Uber Eats USA Restaurants and Menus
+--------------------------------------------------------
+
+URL: https://www.kaggle.com/datasets/ahmedshahriarsakib/uber-eats-usa-restaurants-menus?resource=download
+
+This dataset contains two CSV files:
+
+- restaurants.csv: restaurant records including name, cuisine categories, price range, aggregate score, number of ratings, and full address.
+- restaurant-menus.csv: menu items for each restaurant including the menu section label, item name, description, and price.
+
+We used a Python script (import_kaggle_data.py, included in the repository) to read both CSV files, 
+clean the data (stripping " USD" from price fields, converting empty strings to NULL, escaping apostrophes), 
+and produce the file kaggle_data.sql (also included in the repository for reference).
+
+We imported 200 restaurants and all their associated menu items. 
+The menu_items table has over 13,000 rows, satisfying the 1000+ row requirement.
+
+------------------------------
+Source 2: Synthetic demo data
+------------------------------
+
+User accounts, reviews, and meal log entries were created manually for 
+demonstration purposes and stored in sample_data.sql (also included in the repository for reference).
+
+Four user accounts (alice, bob, carol, dave) were added with BCrypt-hashed passwords. 
+Reviews and meal log entries were written by hand across a variety of restaurants and 
+spread over the past 7 days so that the trending home page feature shows meaningful results on first launch.
+
+---------------------------------
+Final combined file
+---------------------------------
+Both kaggle_data.sql and sample_data.sql were concatenated to produce data.sql, which is the single file used to populate the database.

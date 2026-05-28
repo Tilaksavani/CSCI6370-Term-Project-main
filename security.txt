@@ -1,0 +1,18 @@
+User passwords are stored using the same approach as Project 2.
+
+We use BCrypt from the Spring Security Crypto library (spring-security-crypto, included in pom.xml). 
+BCrypt is a one-way, adaptive hashing algorithm designed specifically for password storage. 
+It automatically generates a unique random salt for each password and includes it in the hash, 
+so even if two users have the same password, their hashes will be different. 
+The original password cannot be recovered from the hash.
+
+During registration, the submitted password is passed to BCryptPasswordEncoder.encode(), 
+and the resulting 60-character hash is stored in the password_hash column. 
+The plain text password is never stored or logged.
+
+During login, the stored hash is retrieved for the given username. 
+The BCryptPasswordEncoder.matches() method hashes the submitted password using the salt embedded in the stored hash and compares it to the stored value. 
+A session is created only if the passwords match.
+
+To prevent SQL injection, all database queries use JDBC PreparedStatement with ? placeholders. 
+User input is always passed as parameters and is never directly concatenated into SQL strings.

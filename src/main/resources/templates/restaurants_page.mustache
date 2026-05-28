@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+{{> fragments/html_header}}
+<body>
+    {{> fragments/top_bar}}
+    <div class="content-center">
+        <h2>Browse Restaurants</h2>
+        <form method="get" action="/restaurants" class="filter-form">
+            <input name="keyword"    class="short-input" type="text" placeholder="Search cuisine (e.g. Italian)" value="{{keyword}}">
+            <select name="priceRange" class="short-input">
+                <option value="">Any price</option>
+                <option value="$">$</option>
+                <option value="$$">$$</option>
+                <option value="$$$">$$$</option>
+                <option value="$$$$">$$$$</option>
+            </select>
+            <button type="submit" class="action-button">Search</button>
+        </form>
+        {{> fragments/no_content_message}}
+        {{#restaurants}}
+        <div class="card framed">
+            <a href="/restaurants/{{restaurantId}}"><span class="card-title">{{name}}</span></a>
+            <span class="meta">{{categories}}</span>
+            <span class="meta">{{priceRange}} &bull; {{fullAddress}}</span>
+        </div>
+        {{/restaurants}}
+    </div>
+    {{> fragments/footer}}
+</body>
+</html>

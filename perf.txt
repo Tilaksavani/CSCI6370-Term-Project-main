@@ -1,0 +1,91 @@
+Index 1: idx_restaurants_price
+------------------------------------------------------------
+CREATE INDEX idx_restaurants_price ON restaurants(price_range);
+
+Affected route: GET /restaurants?priceRange=$$
+
+query:
+    SELECT r.*, AVG(rv.rating) AS avg_user_rating
+    FROM restaurants r
+    LEFT JOIN reviews rv ON r.restaurant_id = rv.restaurant_id
+    WHERE r.price_range = '$$'
+    GROUP BY r.restaurant_id
+    ORDER BY r.name ASC;
+
+Time before index: 11.632 ms
+Time after index: 5.542 ms
+ 
+Index 2: idx_restaurants_categories
+------------------------------------------------------------
+CREATE INDEX idx_restaurants_categories ON restaurants(categories(100));
+
+Affected route: GET /restaurants?keyword=Pizza
+
+Affected query:
+    SELECT r.*, AVG(rv.rating) AS avg_user_rating
+    FROM restaurants r
+    LEFT JOIN reviews rv ON r.restaurant_id = rv.restaurant_id
+    WHERE LOWER(r.categories) LIKE '%pizza%'
+    GROUP BY r.restaurant_id
+    ORDER BY r.name ASC;
+
+Time before index: 5.542 ms
+Time after index: 8.6705 ms
+
+Index 3: idx_menu_items_restaurant
+------------------------------------------------------------
+CREATE INDEX idx_menu_items_restaurant ON menu_items(restaurant_id);
+ 
+Affected route: GET /restaurants/{restaurantId}
+ 
+Affected query:
+    SELECT item_id, restaurant_id, menu_section, item_name, description, price
+    FROM menu_items
+    WHERE restaurant_id = 1
+    ORDER BY menu_section ASC, item_name ASC;
+ 
+Time before index: 13.55 ms
+Time after index: 3.89825 ms
+
+Index 4: idx_meal_logs_user
+------------------------------------------------------------
+CREATE INDEX idx_meal_logs_user ON meal_logs(user_id);
+ 
+Affected route: GET /diary  and  GET /profile
+ 
+Affected query (diary):
+    SELECT ml.log_id, ml.log_date, mi.item_name, mi.menu_section,
+           mi.price, r.name AS restaurant_name, r.restaurant_id
+    FROM meal_logs ml
+    JOIN menu_items mi ON ml.item_id = mi.item_id
+    JOIN restaurants r ON mi.restaurant_id = r.restaurant_id
+    WHERE ml.user_id = 1
+    ORDER BY ml.log_date DESC, ml.log_id DESC;
+ 
+Affected query (profile stats):
+    SELECT COUNT(*) AS total_meals,
+           COUNT(DISTINCT mi.restaurant_id) AS unique_restaurants
+    FROM meal_logs ml
+    JOIN menu_items mi ON ml.item_id = mi.item_id
+    WHERE ml.user_id = 1;
+ 
+Time before index: 11.472 ms
+Time after index:  2.429 ms
+
+Index 5: idx_reviews_restaurant
+------------------------------------------------------------
+CREATE INDEX idx_reviews_restaurant ON reviews(restaurant_id);
+ 
+Affected route: GET /restaurants/{restaurantId}
+ 
+Affected query:
+    SELECT rv.review_id, u.username, rv.rating, rv.review_text,
+           rv.review_date, r.name AS restaurant_name, rv.restaurant_id
+    FROM reviews rv
+    JOIN users u ON rv.user_id = u.user_id
+    JOIN restaurants r ON rv.restaurant_id = r.restaurant_id
+    WHERE rv.restaurant_id = 1
+    ORDER BY rv.review_date DESC;
+ 
+Time before index: 5.5 ms
+Time after index: 3.31775 ms

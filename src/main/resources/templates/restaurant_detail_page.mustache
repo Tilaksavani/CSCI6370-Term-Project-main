@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+{{> fragments/html_header}}
+<body>
+    {{> fragments/top_bar}}
+    <div class="content-center">
+
+        {{#restaurant}}
+        <h2>{{name}}</h2>
+        <p class="meta">{{categories}} &bull; {{priceRange}}</p>
+        <p class="meta">{{fullAddress}}</p>
+        <p class="meta">Score: {{score}} ({{ratings}} ratings) &bull; Forkboxd avg: {{avgRating}} stars</p>
+        {{/restaurant}}
+
+        <h3>Most Logged Dishes</h3>
+        {{#topDishes}}
+        <div class="card framed">
+            <span class="card-title">{{itemName}}</span>
+            <span class="meta">{{menuSection}} &bull; ${{price}}</span>
+        </div>
+        {{/topDishes}}
+
+        <h3>Log a Meal</h3>
+        <form method="post" action="/logmeal">
+            <input type="hidden" name="restaurantId" value="{{restaurantId}}">
+            <select name="itemId" class="short-input">
+                {{#menuItems}}
+                <option value="{{itemId}}">{{menuSection}} — {{itemName}} (${{price}})</option>
+                {{/menuItems}}
+            </select>
+            <button type="submit" class="action-button">Log this meal</button>
+        </form>
+
+        <h3>Full Menu</h3>
+        {{#menuItems}}
+        <div class="card">
+            <span class="card-title">{{itemName}}</span>
+            <span class="meta">{{menuSection}} &bull; ${{price}}</span>
+            <span class="meta">{{description}}</span>
+        </div>
+        {{/menuItems}}
+
+        <h3>Write a Review</h3>
+        <form method="post" action="/reviews/add">
+            <input type="hidden" name="restaurantId" value="{{restaurantId}}">
+            <select name="rating" class="short-input">
+                <option value="5">5 stars</option>
+                <option value="4">4 stars</option>
+                <option value="3">3 stars</option>
+                <option value="2">2 stars</option>
+                <option value="1">1 star</option>
+            </select>
+            <textarea name="reviewText" class="short-input full submittable" placeholder="Write your review..."></textarea>
+            <button type="submit" class="action-button">Submit Review</button>
+        </form>
+
+        <h3>Reviews</h3>
+        {{#isNoReviews}}<p class="no-content-message">No reviews yet. Be the first!</p>{{/isNoReviews}}
+        {{#reviews}}
+        <div class="card framed">
+            <span class="username">{{username}}</span>
+            <span class="meta">{{rating}} stars &bull; {{reviewDate}}</span>
+            <p>{{reviewText}}</p>
+        </div>
+        {{/reviews}}
+
+    </div>
+    {{> fragments/footer}}
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+{{> fragments/html_header}}
+<body>
+    {{> fragments/top_bar}}
+    <div class="content-center">
+        <h2>My Food Diary</h2>
+        {{> fragments/no_content_message}}
+        {{#mealLogs}}
+        <div class="card framed">
+            <a href="/restaurants/{{restaurantId}}"><span class="card-title">{{restaurantName}}</span></a>
+            <span class="meta">{{menuSection}} &mdash; {{itemName}}</span>
+            <span class="meta">{{logDate}} &bull; ${{price}}</span>
+            <form method="post" action="/diary/delete" style="display:inline;">
+                <input type="hidden" name="logId" value="{{logId}}">
+                <button type="submit" class="action-button">Delete</button>
+            </form>
+        </div>
+        {{/mealLogs}}
+    </div>
+    {{> fragments/footer}}
+</body>
+</html>
